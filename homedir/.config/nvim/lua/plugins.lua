@@ -81,7 +81,6 @@ return require("lazy").setup({
                 })
             end
         },
-        'github/copilot.vim',
         {
             "HakonHarnes/img-clip.nvim",
             event = "VeryLazy",
@@ -102,9 +101,9 @@ return require("lazy").setup({
         },
         {
             'chomosuke/typst-preview.nvim',
-            ft = 'typst',
+            lazy = false, -- or ft = 'typst'
             version = '1.*',
-            opts = {},
+            opts = {}, -- lazy.nvim will implicitly calls `setup {}`
         },
         {
             "folke/trouble.nvim",
@@ -191,36 +190,37 @@ return require("lazy").setup({
                             vim.api.nvim_feedkeys(
                                 vim.fn['copilot#Accept'](vim.api.nvim_replace_termcodes(
                                     '<Tab>', true, true, true)), 'n',
-                                true)
-                        end),
-                        ["<C-p>"] = cmp.mapping.select_prev_item(),
-                        ["<C-n>"] = cmp.mapping.select_next_item(),
-                        ["<C-u>"] = cmp.mapping.scroll_docs(-4),
-                        ["<C-d>"] = cmp.mapping.scroll_docs(4),
-                        ["<C-Space>"] = cmp.mapping.complete(),
-                        ["<C-e>"] = cmp.mapping.close(),
-                        ["<CR>"] = cmp.mapping.confirm({
-                            behavior = cmp.ConfirmBehavior.Replace,
-                            select = true,
-                        }),
-                        ["<Tab>"] = cmp.mapping(cmp.mapping.select_next_item(), { "i", "s" }),
-                        ["<S-Tab>"] = cmp.mapping(cmp.mapping.select_prev_item(), { "i", "s" }),
-                    },
+                                    true)
+                                end),
+                                ["<C-p>"] = cmp.mapping.select_prev_item(),
+                                ["<C-n>"] = cmp.mapping.select_next_item(),
+                                ["<C-u>"] = cmp.mapping.scroll_docs(-4),
+                                ["<C-d>"] = cmp.mapping.scroll_docs(4),
+                                ["<C-Space>"] = cmp.mapping.complete(),
+                                ["<C-e>"] = cmp.mapping.close(),
+                                ["<CR>"] = cmp.mapping.confirm({
+                                    behavior = cmp.ConfirmBehavior.Replace,
+                                    select = true,
+                                }),
+                                ["<Tab>"] = cmp.mapping(cmp.mapping.select_next_item(), { "i", "s" }),
+                                ["<S-Tab>"] = cmp.mapping(cmp.mapping.select_prev_item(), { "i", "s" }),
+                            },
 
-                    experimental = {
-                        ghost_text = false -- this feature conflict with copilot.vim's preview.
-                    },
+                            experimental = {
+                                ghost_text = false -- this feature conflict with copilot.vim's preview.
+                            },
 
-                    -- You should specify your *installed* sources.
-                    sources = {
-                        { name = "nvim_lsp" },
-                        { name = "buffer" },
-                        { name = "path" }
-                    },
-                })
-            end
-        },
+                            -- You should specify your *installed* sources.
+                            sources = {
+                                { name = "nvim_lsp" },
+                                { name = "buffer" },
+                                { name = "path" }
+                            },
+                        })
+                    end
+                },
 
+<<<<<<< HEAD
         {
             'nvim-telescope/telescope.nvim',
             lazy = false,
@@ -308,18 +308,73 @@ return require("lazy").setup({
                         model = "Gemma4",
                         timeout = 30000,
                     },
+=======
+                {
+                    'nvim-telescope/telescope.nvim',
+                    lazy = false,
+                    dependencies = { { 'nvim-lua/plenary.nvim', lazy = false } }
                 },
-                behaviour = {
-                    auto_suggestions = false,
-                }
-            },
-            build = "make",
-            dependencies = {
-                "nvim-treesitter/nvim-treesitter",
-                "stevearc/dressing.nvim",
-                "nvim-lua/plenary.nvim",
-                "MunifTanjim/nui.nvim",
+                'JuliaEditorSupport/julia-vim',
+                {
+                    'stevearc/conform.nvim',
+                    opts = {},
+                    config = function()
+                        require("conform").setup({
+                            formatters = {
+                                runic = {
+                                    command = "julia",
+                                    args = { "--startup-file=no", "--project=@runic", "-e", "using Runic; exit(Runic.main(ARGS))" },
+                                },
+                            },
+                            formatters_by_ft = {
+                                julia = { 'runic' },
+                                python = { "ruff" },
+                                typst = { "typstyle" },
+                            },
+                            default_format_opts = {
+                                lsp_format = "fallback",
+                            },
+                        })
+                    end
+                },
+                {
+                    'akinsho/toggleterm.nvim',
+                    version = "*",
+                    config = function()
+                        require('toggleterm').setup {
+                            open_mapping = [[<c-t>]],
+                            direction = 'vertical',
+                            size = vim.o.columns * 0.4
+                        }
+                    end
+                },
+                'morhetz/gruvbox',
+                {
+                    'nvim-tree/nvim-tree.lua',
+                    config = true
+                },
+                {
+                    'nvim-lualine/lualine.nvim',
+                    config = function()
+                        require('lualine').setup {
+                            options = { theme = 'gruvbox_dark' }
+                        }
+                    end
+                },
+                'itchyny/vim-cursorword',
+                'tpope/vim-commentary',
+                'tpope/vim-surround',
+                'airblade/vim-gitgutter',
+                'Yggdroot/indentLine',
+                {
+                    'mfussenegger/nvim-lint',
+                    config = function()
+                        local null = require("lint")
+                        null.linters_by_ft = {
+                            markdown = { 'vale', }
+                        }
+                    end
+>>>>>>> c4b3cb5 (clean up nvim config)
+                },
             }
-        }
-    }
-})
+        })

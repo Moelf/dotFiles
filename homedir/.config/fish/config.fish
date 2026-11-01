@@ -38,3 +38,7 @@ function mget --wraps=mega-get
     end
 end
 fish_add_path /Users/akako/.pixi/bin
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/akako/.local/bin" $PATH
